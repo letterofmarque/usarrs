@@ -195,6 +195,6 @@ return [
     // Middleware for admin routes
     'admin_middleware' => ['web', 'auth', 'verified'],
 
-    // Layout for Livewire components
+    // Layout for usarrs' pages, Livewire and controller-rendered alike (#11230)
     'layout' => env('USARRS_LAYOUT', 'deck::layouts.app'),
 ];
