@@ -7,6 +7,24 @@ follows the suite's [VERSIONING.md](../../VERSIONING.md). This changelog starts
 2026-08-26 — earlier releases aren't backfilled; see `git log` or
 [docs/upgrading.md](../../docs/upgrading.md) for the story up to this point.
 
+## [11.1.1] — 2026-12-09
+
+> The forgot-password, reset-password, magic-link-sent and verify-email pages render inside `usarrs.layout` again, instead of as a bare fragment with no styles.
+
+### Fixed
+
+- **Four auth pages had no layout** (#11230): `/forgot-password`,
+  `/reset-password/{token}`, the magic-link-sent page and the verify-email notice came back
+  as the bare page fragment, with no `<html>` or `<head>` and so no CSS or JS. These
+  are the four pages rendered from plain controllers rather than Livewire, and they asked
+  for the layout with `view(...)->layout(...)`. That method is Livewire's, and it only takes
+  effect when Livewire renders a full-page component, so Laravel served the view without
+  it. They are now wrapped in `usarrs.layout` the way Livewire wraps a page component
+  (`Marque\Usarrs\Support\LayoutPage`), so a custom `USARRS_LAYOUT` applies to them too.
+  The other auth tests only looked for each page's heading, which the bare fragment has as
+  well. New tests check every one of the four renders a whole document in the layout. No
+  view changed, so published views need nothing.
+
 ## [11.1.0] — 2026-11-19
 
 > Members can sign out every other browser from their profile, under every auth driver, without their password changing; their other remember-me cookies stop working, and an event lets the app revoke API tokens.

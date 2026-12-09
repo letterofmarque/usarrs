@@ -53,6 +53,10 @@ your `.env` or publish the config to point to your app's own layout:
 USARRS_LAYOUT=layouts.app
 ```
 
+The layout renders the page in `{{ $slot }}`, as a Livewire layout does, and that holds
+for the few pages usarrs renders from plain controllers (forgot and reset password, the
+magic-link-sent page, the verify-email notice) as well as for its Livewire pages.
+
 This is a **per-package** setting, not a suite-wide one — `guise` and `disguise`
 have their own equivalent keys (`GUISE_LAYOUT`, `DISGUISE_LAYOUT`) that default the
 same way but are set independently. If you're using more than one Marque frontend

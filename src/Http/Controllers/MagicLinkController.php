@@ -11,13 +11,13 @@ use Illuminate\Http\Request;
 use Illuminate\View\View;
 use Marque\Usarrs\Auth\LoginCompletion;
 use Marque\Usarrs\Enums\AuthDriver;
+use Marque\Usarrs\Support\LayoutPage;
 
 class MagicLinkController
 {
     public function showSentPage(): View
     {
-        return view('usarrs::auth.magic-link-sent')
-            ->layout(config('usarrs.layout', 'deck::layouts.app'));
+        return LayoutPage::view('usarrs::auth.magic-link-sent');
     }
 
     public function verify(Request $request): RedirectResponse

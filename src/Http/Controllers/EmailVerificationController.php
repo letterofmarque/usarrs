@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\View\View;
 use Marque\Usarrs\Auth\LoginCompletion;
 use Marque\Usarrs\Auth\Throttle;
+use Marque\Usarrs\Support\LayoutPage;
 
 /**
  * job #10602 Gap 7: Fortify's own /email/verify routes are suppressed
@@ -29,8 +30,7 @@ class EmailVerificationController
 {
     public function notice(): View
     {
-        return view('usarrs::auth.verify-email')
-            ->layout(config('usarrs.layout', 'deck::layouts.app'));
+        return LayoutPage::view('usarrs::auth.verify-email');
     }
 
     /**

@@ -13,6 +13,7 @@ use Marque\Usarrs\Auth\ChallengeGate;
 use Marque\Usarrs\Auth\Throttle;
 use Marque\Usarrs\Contracts\Challenge;
 use Marque\Usarrs\Enums\AuthDriver;
+use Marque\Usarrs\Support\LayoutPage;
 
 class PasswordResetController
 {
@@ -20,8 +21,7 @@ class PasswordResetController
     {
         $this->ensureResetsAllowed();
 
-        return view('usarrs::auth.forgot-password')
-            ->layout(config('usarrs.layout', 'deck::layouts.app'));
+        return LayoutPage::view('usarrs::auth.forgot-password');
     }
 
     public function sendResetLink(Request $request): RedirectResponse
@@ -49,10 +49,10 @@ class PasswordResetController
     {
         $this->ensureResetsAllowed();
 
-        return view('usarrs::auth.reset-password', [
+        return LayoutPage::view('usarrs::auth.reset-password', [
             'token' => $token,
             'email' => $request->query('email', ''),
-        ])->layout(config('usarrs.layout', 'deck::layouts.app'));
+        ]);
     }
 
     public function reset(Request $request): RedirectResponse
